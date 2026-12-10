@@ -125,7 +125,7 @@ bool SBCController::claim(Device_t *dev, int type, const uint8_t *descriptors, u
  return true;
 }
 
-static void SBCController::StartPolling()
+void SBCController::StartPolling()
 {
 //    pollTimer.begin(SBCController::pollDevice,pollTimeMicroSeconds);//call device repeatedly to get current state
 }
@@ -157,7 +157,7 @@ void SBCController::rx_data(const Transfer_t *transfer)
   int8_t currentGearState = getGearLever();
   data_received(transfer);
 
-  if (updateGearLights && currentGearState != previousGearState);
+  if (updateGearLights && currentGearState != previousGearState)
   {
     
   /*Serial.print("gear state");
